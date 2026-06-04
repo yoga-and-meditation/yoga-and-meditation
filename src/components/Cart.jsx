@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { AiFillDelete } from "react-icons/ai";
-import { useMyContext } from "../context/Context";
+import { useMyContext } from "../context/useMyContext";
 import Modal from "react-bootstrap/Modal";
 
 const Cart = () => {
   const { cart, setcart } = useMyContext();
-  let [total, setTotal] = useState(0);
+  const [total, setTotal] = useState(0);
   const [showModal, setShowModal] = useState(false);
   const closeModal = () => {
     setShowModal(false);
@@ -66,29 +66,6 @@ const Cart = () => {
       >
         Checkout
       </button>
-
-      <Modal show={showModal} onHide={closeModal} centered>
-        <Modal.Header closeButton>
-          <Modal.Title>Sorry!!</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>You already chose this service</Modal.Body>
-        <Modal.Footer>
-          <button
-            className="contact-btn"
-            onClick={closeModal}
-            style={{
-              backgroundColor: "#b48821",
-              color: "white",
-              padding: "10px 20px",
-              border: "none",
-              borderRadius: "5px",
-              cursor: "pointer",
-            }}
-          >
-            OK
-          </button>
-        </Modal.Footer>
-      </Modal>
 
       <Modal show={showModal} onHide={closeModal} centered>
         <Modal.Header closeButton>

@@ -1,14 +1,12 @@
-import {createContext,useState,useContext} from 'react'
+import { useState } from "react";
+import { myContext } from "./myContext";
 
-const myContext = createContext()
-export const useMyContext=()=>{
-    return useContext(myContext)
-}
- export const MyContextProvider=({children})=>{
-    const[cart,setcart]=useState([])
-const allObj={
+export const MyContextProvider = ({ children }) => {
+  const [cart, setcart] = useState([]);
+  const allObj = {
     cart,
     setcart,
+  };
+
+  return <myContext.Provider value={allObj}>{children}</myContext.Provider>;
 };
-console.log(cart)
-return (<myContext.Provider value={allObj}>{children}</myContext.Provider>)}

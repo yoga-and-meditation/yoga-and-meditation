@@ -1,44 +1,25 @@
-import { Outlet, Link, useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { Outlet, Link } from "react-router-dom";
+import { useState } from "react";
 import { FcMenu } from "react-icons/fc";
 import { GrClose } from "react-icons/gr";
 import { FaUserCircle } from "react-icons/fa";
-import {AiOutlineShoppingCart} from 'react-icons/ai'
-import  {useMyContext } from "../context/Context.jsx";
+import { AiOutlineShoppingCart } from "react-icons/ai";
+import { useMyContext } from "../context/useMyContext";
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const navigate = useNavigate();
-  const {cart} =useMyContext()
+  const { cart } = useMyContext();
 
   const toggleNav = () => {
     setIsOpen(!isOpen);
   };
 
-  useEffect(() => {
-    const handleScrollToTop = () => {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
-    };
-
-    const homeLink = document.getElementById("home-link");
-
-    if (homeLink) {
-      homeLink.addEventListener("click", (e) => {
-        e.preventDefault(); // Prevent default navigation behavior
-        handleScrollToTop(); // Scroll to top
-        navigate("/"); // Navigate to the home route
-        toggleNav(); // Close the navigation menu
-      });
-    }
-
-    return () => {
-      if (homeLink) {
-        homeLink.removeEventListener("click", handleScrollToTop);
-      }
-    };
-  }, [navigate]);
+  const handleHomeClick = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+    setIsOpen(false);
+  };
 
   return (
     <div className="navbar-container">
@@ -53,7 +34,7 @@ function Navbar() {
                 to="/"
                 id="home-link"
                 className="links link-color"
-                onClick={toggleNav}
+                onClick={handleHomeClick}
               >
                 Home
               </Link>
@@ -91,13 +72,11 @@ function Navbar() {
               </button>
             </li>
             <li className="cart ">
-              
               <Link className="links" to="/cart">
-                < AiOutlineShoppingCart className="cart-btn"/>
+                <AiOutlineShoppingCart className="cart-btn" />
                 <span className="quantity">{cart.length}</span>
               </Link>
-           
-          </li>
+            </li>
             <li className="profile-btn">
               <Link to="/login" className="links">
                 <FaUserCircle className="user" />
