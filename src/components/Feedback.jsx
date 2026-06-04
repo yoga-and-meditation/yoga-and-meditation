@@ -1,9 +1,3 @@
-/* eslint-disable react/prop-types */
-
-/* import { useState } from 'react';
- */
-// eslint-disable-next-line react/prop-types
-
 import image1 from "../assets/images/Feedback/user8.png";
 import image2 from "../assets/images/Feedback/user7.png";
 import image3 from "../assets/images/Feedback/user9.png";
@@ -37,8 +31,8 @@ function Feedback() {
       <div className="site-container">
         <h2 className="feedback-heading">Customer FeedBacks</h2>
         <div className="article-container">
-          {userList.map((user, index) => (
-            <article key={index} className="article-card">
+          {userList.map((user) => (
+            <article key={user.username} className="article-card">
               <figure className="article-image">
                 <img src={user.images} className="card-image" alt="user" />
               </figure>

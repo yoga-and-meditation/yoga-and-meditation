@@ -50,7 +50,7 @@
 @mixin heading-1 {
   @font-face {
     font-family: "Roboto-Black";
-    src: url("../path/to/Roboto-Black.ttf") format("truetype"); /* here also */
+    src: url("../assets/fonts/Roboto/Roboto-Black.ttf") format("truetype");
     font-weight: 900;
     font-style: normal;
   }
@@ -59,7 +59,7 @@
 @mixin heading-2 {
   @font-face {
     font-family: "Roboto-Medium";
-    src: url("../path/to/Roboto-Medium.ttf") format("truetype");
+    src: url("../assets/fonts/Roboto/Roboto-Medium.ttf") format("truetype");
     font-weight: 700;
     font-style: normal;
   }
@@ -67,7 +67,7 @@
 @mixin heading-3 {
   @font-face {
     font-family: "Roboto-Medium";
-    src: url("../path/to/Roboto-Medium.ttf") format("truetype");
+    src: url("../assets/fonts/Roboto/Roboto-Medium.ttf") format("truetype");
     font-weight: 500;
     font-style: normal;
   }
@@ -77,7 +77,7 @@
 @mixin paragraph-normal {
   @font-face {
     font-family: "Roboto-Regular";
-    src: url("../path/to/Roboto-Regular.ttf") format("truetype");
+    src: url("../assets/fonts/Roboto/Roboto-Regular.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
   }
@@ -86,7 +86,7 @@
 @mixin paragraph-italics {
   @font-face {
     font-family: "Roboto-MediumItalic";
-    src: url("../path/to/Roboto-MediumItalic.ttf") format("truetype");
+    src: url("../assets/fonts/Roboto/Roboto-MediumItalic.ttf") format("truetype");
     font-weight: 500;
     font-style: italic;
   }
@@ -94,8 +94,9 @@
 @mixin yoga {
   @font-face {
     font-family: "Roboto-Light";
-    src: url("../path/to/Roboto-Medium.ttf") format("truetype");
-    font-style: Light;
+    src: url("../assets/fonts/Roboto/Roboto-Light.ttf") format("truetype");
+    font-weight: 300;
+    font-style: normal;
   }
 }
 @mixin logo-font-style {

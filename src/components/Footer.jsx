@@ -1,4 +1,4 @@
-import { Link, Outlet } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
 import {
   FaFacebook,
@@ -58,22 +58,34 @@ function Footer() {
           <div className="icons">
             <ul>
               <li className="list-group">
-                <a href="https://www.facebook.com">
+                <a
+                  href="https://www.facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <FaFacebook />
                 </a>
               </li>
               <li className="list-group">
-                <a href="https://www.instagram.com">
+                <a
+                  href="https://www.instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <FaInstagram />
                 </a>
               </li>
               <li className="list-group">
-                <a href="https://www.linkedin.com">
+                <a
+                  href="https://www.linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <FaLinkedin />
                 </a>
               </li>
               <li className="list-group">
-                <a href="#">
+                <a href="mailto:thebestteam.dci@gmail.com">
                   <FaEnvelope />
                 </a>
               </li>

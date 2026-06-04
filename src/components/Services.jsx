@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaCheckCircle } from "react-icons/fa";
 import { cardsData, serviceData } from "../database/services/data";
-import { useMyContext } from "../context/Context.jsx";
+import { useMyContext } from "../context/useMyContext";
  import Modal from 'react-bootstrap/Modal';
 function Services() {
 
